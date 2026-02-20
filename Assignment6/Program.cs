@@ -1,5 +1,5 @@
 ﻿using Assignment6.Data;
-using Assignment6.Models;
+using Assignment6.Model;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,51 +27,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<MovieCollectionContext>();
-    db.Database.EnsureCreated();
 
-    if (!db.Movies.Any())
-    {
-        db.Movies.AddRange(
-            new Movie
-            {
-                Category = "Sci-Fi",
-                Title = "Dune",
-                Year = 2021,
-                Director = "Denis Villeneuve",
-                Rating = "PG-13",
-                Edited = false,
-                LentTo = null,
-                Notes = "Part One"
-            },
-            new Movie
-            {
-                Category = "Drama",
-                Title = "Creed",
-                Year = 2015,
-                Director = "Ryan Coogler",
-                Rating = "PG-13",
-                Edited = false,
-                LentTo = null,
-                Notes = "Rocky universe"
-            },
-            new Movie
-            {
-                Category = "Animation",
-                Title = "Big Hero 6",
-                Year = 2014,
-                Director = "Don Hall",
-                Rating = "PG",
-                Edited = false,
-                LentTo = null,
-                Notes = "Baymax"
-            }
-        );
-
-        db.SaveChanges();
-    }
-}
 
 
 

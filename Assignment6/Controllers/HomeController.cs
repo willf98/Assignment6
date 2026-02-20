@@ -1,6 +1,4 @@
-using System.Diagnostics;
-
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace Assignment6.Controllers
 {
@@ -11,14 +9,9 @@ namespace Assignment6.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
         public IActionResult GetToKnowJoel()
         {
             return View();
         }
-
     }
 }
